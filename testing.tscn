@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxvhoesqjfxgs"]
+
+[ext_resource type="Texture2D" uid="uid://dmsuffqchk7nw" path="res://wallpaper.jpg" id="1_co24e"]
+[ext_resource type="Script" uid="uid://dqs27mnwibqp4" path="res://testing.gd" id="1_feb8i"]
+[ext_resource type="PackedScene" uid="uid://cbs26rlgxxs4v" path="res://type_the_phrase.tscn" id="1_qrja6"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_feb8i")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575.4545, 359.54547)
+scale = Vector2(1.5632412, 1.5632411)
+texture = ExtResource("1_co24e")
+
+[node name="Control" parent="." instance=ExtResource("1_qrja6")]
+layout_mode = 1
+
+[node name="Control2" parent="." instance=ExtResource("1_qrja6")]
+layout_mode = 1
+offset_left = 523.63635
+offset_top = 80.0
+offset_right = 364.66034
+offset_bottom = 6.1279984
+
+[node name="Control3" parent="." instance=ExtResource("1_qrja6")]
+layout_mode = 1
+offset_left = 167.27274
+offset_top = 281.81818
+offset_right = 8.296722
+offset_bottom = 207.94617
+
+[connection signal="captcha_removed" from="Control" to="." method="_on_control_captcha_removed"]
+[connection signal="captcha_removed" from="Control2" to="." method="_on_control_captcha_removed"]
+[connection signal="captcha_removed" from="Control3" to="." method="_on_control_captcha_removed"]

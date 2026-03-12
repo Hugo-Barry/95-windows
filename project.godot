@@ -1,0 +1,24 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="95 windows"
+run/main_scene="uid://cxvhoesqjfxgs"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="uid://8odg4un18nka"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/custom_font="uid://c678m4qf7mbew"

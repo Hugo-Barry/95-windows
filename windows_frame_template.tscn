@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3 uid="uid://cygt4vc8lxdn5"]
+
+[ext_resource type="Script" uid="uid://dcb3vm4hynf68" path="res://windows_frame_template.gd" id="2_gsurq"]
+[ext_resource type="Texture2D" uid="uid://wf0du4clyvqp" path="res://windows_frame.png" id="2_y5eam"]
+[ext_resource type="Script" uid="uid://bctcbudh5kcfp" path="res://draggable.gd" id="3_omf85"]
+[ext_resource type="Texture2D" uid="uid://bp1ue5nm8qexb" path="res://close button normal.png" id="4_jfese"]
+[ext_resource type="Texture2D" uid="uid://bypuk0m1g7bxy" path="res://close button pressed.png" id="5_y5eam"]
+[ext_resource type="Texture2D" uid="uid://dfwswphg6rf8" path="res://close button hovered.png" id="6_mv8ca"]
+[ext_resource type="FontFile" uid="uid://mwtnc1dnikri" path="res://W95font-Bold.otf" id="7_y5eam"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y5eam"]
+texture = ExtResource("4_jfese")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mv8ca"]
+texture = ExtResource("5_y5eam")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bwtqb"]
+texture = ExtResource("6_mv8ca")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchor_right = 0.13800001
+anchor_bottom = 0.11400001
+offset_right = -158.97601
+offset_bottom = -73.872
+script = ExtResource("2_gsurq")
+
+[node name="Windows_Frame_Template" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 270.44757
+offset_bottom = 79.47087
+texture = ExtResource("2_y5eam")
+patch_margin_left = 20
+patch_margin_top = 30
+patch_margin_right = 50
+patch_margin_bottom = 30
+
+[node name="Title" type="RichTextLabel" parent="Windows_Frame_Template"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 6.376808
+offset_top = 6.4265976
+offset_right = 157.3768
+offset_bottom = 36.426598
+size_flags_horizontal = 13
+theme_override_fonts/normal_font = ExtResource("7_y5eam")
+text = "Template text"
+scroll_active = false
+
+[node name="Draggable" type="Control" parent="Windows_Frame_Template"]
+z_index = 3
+custom_minimum_size = Vector2(129, 30)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 129.0
+offset_bottom = 30.0
+script = ExtResource("3_omf85")
+
+[node name="Close" type="Button" parent="Windows_Frame_Template"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 6.0
+offset_right = -14.0
+grow_horizontal = 0
+scale = Vector2(2.05, 2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_y5eam")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mv8ca")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bwtqb")
+
+[node name="Game_Holder" type="Control" parent="Windows_Frame_Template"]
+layout_mode = 1
+anchor_left = 0.038000003
+anchor_top = 0.409
+anchor_right = 0.95900005
+anchor_bottom = 0.915
+offset_left = -6.0571513
+offset_top = -0.29359627
+offset_right = 1.256012
+offset_bottom = 6.30645
+grow_horizontal = 2
+grow_vertical = 2

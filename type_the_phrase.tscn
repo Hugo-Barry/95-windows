@@ -1,0 +1,102 @@
+[gd_scene load_steps=13 format=3 uid="uid://cbs26rlgxxs4v"]
+
+[ext_resource type="Script" uid="uid://dcb3vm4hynf68" path="res://windows_frame_template.gd" id="1_p1mt7"]
+[ext_resource type="Texture2D" uid="uid://wf0du4clyvqp" path="res://windows_frame.png" id="2_vgm0h"]
+[ext_resource type="FontFile" uid="uid://mwtnc1dnikri" path="res://W95font-Bold.otf" id="3_vgm0h"]
+[ext_resource type="Script" uid="uid://bctcbudh5kcfp" path="res://draggable.gd" id="4_cmql5"]
+[ext_resource type="Texture2D" uid="uid://bp1ue5nm8qexb" path="res://close button normal.png" id="5_kyjg4"]
+[ext_resource type="Texture2D" uid="uid://bypuk0m1g7bxy" path="res://close button pressed.png" id="6_owwcj"]
+[ext_resource type="Texture2D" uid="uid://dfwswphg6rf8" path="res://close button hovered.png" id="7_c6gec"]
+[ext_resource type="Texture2D" uid="uid://cg71jvsxy3jmu" path="res://ilovecopilot.jpeg" id="8_vgm0h"]
+[ext_resource type="PackedScene" uid="uid://di8ke8vwo5dab" path="res://line_edit.tscn" id="9_cmql5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y5eam"]
+texture = ExtResource("5_kyjg4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mv8ca"]
+texture = ExtResource("6_owwcj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bwtqb"]
+texture = ExtResource("7_c6gec")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchor_right = 0.13800001
+anchor_bottom = 0.11400001
+offset_right = -158.97601
+offset_bottom = -73.872
+script = ExtResource("1_p1mt7")
+
+[node name="Windows_Frame_Template" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 313.56625
+offset_bottom = 150.76198
+texture = ExtResource("2_vgm0h")
+patch_margin_left = 20
+patch_margin_top = 30
+patch_margin_right = 50
+patch_margin_bottom = 30
+
+[node name="Title" type="RichTextLabel" parent="Windows_Frame_Template"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 6.376808
+offset_top = 6.4265976
+offset_right = 157.3768
+offset_bottom = 36.426598
+size_flags_horizontal = 13
+theme_override_fonts/normal_font = ExtResource("3_vgm0h")
+text = "Repeat Please"
+scroll_active = false
+
+[node name="Close" type="Button" parent="Windows_Frame_Template"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 6.0
+offset_right = -14.0
+grow_horizontal = 0
+scale = Vector2(2.05, 2)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_y5eam")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mv8ca")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bwtqb")
+
+[node name="Draggable" type="Control" parent="Windows_Frame_Template"]
+z_index = 3
+custom_minimum_size = Vector2(129, 30)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1.1586609
+offset_top = -0.28966522
+offset_right = 289.76367
+offset_bottom = 29.710335
+script = ExtResource("4_cmql5")
+
+[node name="Game_Holder" type="Control" parent="Windows_Frame_Template"]
+layout_mode = 1
+anchor_left = 0.018
+anchor_top = 0.21
+anchor_right = 0.97900003
+anchor_bottom = 0.95900005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Windows_Frame_Template/Game_Holder"]
+position = Vector2(141.24901, 35.049377)
+scale = Vector2(0.78, 1.12)
+texture = ExtResource("8_vgm0h")
+
+[node name="Control" parent="Windows_Frame_Template/Game_Holder" instance=ExtResource("9_cmql5")]
+layout_mode = 1
+offset_left = 6.3725886
+offset_top = 72.41608
+offset_right = 231.0911
+offset_bottom = 101.99235
+scale = Vector2(0.95, 0.95)
+
+[connection signal="pressed" from="Windows_Frame_Template/Close" to="." method="_on_close_pressed"]
+[connection signal="complete" from="Windows_Frame_Template/Game_Holder/Control" to="." method="_on_control_complete"]
